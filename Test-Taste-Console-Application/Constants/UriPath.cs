@@ -8,8 +8,9 @@
         public const string GetAllPlanetsWithMoonsQueryParameters =
             BodiesUri + "?data=id,semiMajorAxis,moons,moon,rel&filter[]=isPlanet,neq,false";
 
-        public const string GetAllMoonsWithMassQueryParameters = BodiesUri +
-                                               "?data=id,mass,massValue,massExponent,massValue&filter[]=aroundPlanet,gt,null";
+        // avgTemp is requested here so moon temperature is available without a second round of per-moon calls.
+        public const string GetAllMoonsWithMassAndTemperatureQueryParameters = BodiesUri +
+            "?data=id,mass,massValue,massExponent,avgTemp&filter[]=aroundPlanet,gt,null";
 
         public const string GetMoonByIdQueryParameters = BodiesUri + "/";
     }

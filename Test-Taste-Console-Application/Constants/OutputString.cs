@@ -10,10 +10,20 @@
         public const string MoonId = "Moon's Id";
         public const string MoonMassExponent = "Moon's Mass Exponent";
         public const string MoonMassValue = "Moon's Mass Value";
-        public const string PlanetMoonAverageGravity = "The Planet's Average Moon Gravity";
+        public const string PlanetMoonAverageTemperature = "Avg. Moon Temp. (K)";
+        public const string NoMoonTemperature = "-";
         public const string NoMoonsFound = "No moons found.";
         public const string NoPlanetsFound = "No planets found.";
+        public const string NoPlanetsWithMoonsFound = "No planets with moons found.";
         public const string FileCreated = "The file is created in: ";
         public const string FolderCreated = "The folder is created in: ";
+        public const string LoadingPlanets = "Loading planets and their moons...";
+        public const string LoadingMoons = "Loading moons...";
+        public const string WritingData = "Writing data...";
+        public const string Done = "Done.";
+        public const string MissingApiKey =
+            "No Solar System API key was found. Set SOLAR_SYSTEM_API_KEY, user secrets, or appsettings.json. See README.md.";
+        public const string UnauthorizedApi =
+            "The Solar System API returned HTTP 401. Check that the API key is valid and sent as a Bearer token.";
     }
 }
