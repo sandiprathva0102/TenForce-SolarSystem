@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Text;
+using System.Net;
+using System.Net.Http;
 using Newtonsoft.Json;
 using Test_Taste_Console_Application.Constants;
 using Test_Taste_Console_Application.Domain.DataTransferObjects;
@@ -16,6 +17,7 @@ namespace Test_Taste_Console_Application.Domain.Services
     public class PlanetService : IPlanetService
     {
         private readonly HttpClientService _httpClientService;
+        private IReadOnlyList<Planet> _cachedPlanets;
 
         public PlanetService(HttpClientService httpClientService)
         {
@@ -24,68 +26,112 @@ namespace Test_Taste_Console_Application.Domain.Services
 
         public IEnumerable<Planet> GetAllPlanets()
         {
+            if (_cachedPlanets != null)
+            {
+                return _cachedPlanets;
+            }
+
+            Console.WriteLine(OutputString.LoadingPlanets);
             var allPlanetsWithTheirMoons = new Collection<Planet>();
 
-            var response = _httpClientService.Client
-                .GetAsync(UriPath.GetAllPlanetsWithMoonsQueryParameters)
-                .Result;
-
-            //If the status code isn't 200-299, then the function returns an empty collection.
-            if (!response.IsSuccessStatusCode)
+            var response = GetRequiredContent(UriPath.GetAllPlanetsWithMoonsQueryParameters);
+            if (response == null)
             {
-                Logger.Instance.Warn($"{LoggerMessage.GetRequestFailed}{response.StatusCode}");
                 return allPlanetsWithTheirMoons;
             }
 
-            var content = response.Content.ReadAsStringAsync().Result;
+            var results = JsonConvert.DeserializeObject<JsonResult<PlanetDto>>(response);
+            if (results?.Bodies == null)
+            {
+                return allPlanetsWithTheirMoons;
+            }
 
-            //The JSON converter uses DTO's, that can be found in the DataTransferObjects folder, to deserialize the response content.
-            var results = JsonConvert.DeserializeObject<JsonResult<PlanetDto>>(content);
+            // Load every moon (including avgTemp) in one request instead of one HTTP call per moon.
+            var moonsById = LoadAllMoonsById();
 
-            //The JSON converter can return a null object. 
-            if (results == null) return allPlanetsWithTheirMoons;
-
-            //If the planet doesn't have any moons, then it isn't added to the collection.
             foreach (var planet in results.Bodies)
             {
-                if(planet.Moons != null)
+                if (planet.Moons != null)
                 {
-                    var newMoonsCollection = new Collection<MoonDto>();
+                    var enrichedMoons = new Collection<MoonDto>();
                     foreach (var moon in planet.Moons)
                     {
-                        var moonResponse = _httpClientService.Client
-                            .GetAsync(UriPath.GetMoonByIdQueryParameters + moon.URLId)
-                            .Result;
-                        var moonContent = moonResponse.Content.ReadAsStringAsync().Result;
-                        newMoonsCollection.Add(JsonConvert.DeserializeObject<MoonDto>(moonContent));
+                        var moonId = moon.URLId ?? moon.Id;
+                        if (!string.IsNullOrWhiteSpace(moonId) &&
+                            moonsById.TryGetValue(moonId, out var fullMoon))
+                        {
+                            enrichedMoons.Add(fullMoon);
+                        }
+                        else
+                        {
+                            enrichedMoons.Add(moon);
+                        }
                     }
-                    planet.Moons = newMoonsCollection;
 
+                    planet.Moons = enrichedMoons;
                 }
+
                 allPlanetsWithTheirMoons.Add(new Planet(planet));
             }
 
-            return allPlanetsWithTheirMoons;
+            _cachedPlanets = allPlanetsWithTheirMoons;
+            return _cachedPlanets;
         }
 
-        private static string RemoveDiacritics(string text)
+        private Dictionary<string, MoonDto> LoadAllMoonsById()
         {
-            var normalizedString = text.Normalize(NormalizationForm.FormD);
-            var stringBuilder = new StringBuilder(capacity: normalizedString.Length);
-
-            for (int i = 0; i < normalizedString.Length; i++)
+            var moonsById = new Dictionary<string, MoonDto>(StringComparer.OrdinalIgnoreCase);
+            var content = GetRequiredContent(UriPath.GetAllMoonsWithMassAndTemperatureQueryParameters);
+            if (content == null)
             {
-                char c = normalizedString[i];
-                var unicodeCategory = CharUnicodeInfo.GetUnicodeCategory(c);
-                if (unicodeCategory != UnicodeCategory.NonSpacingMark)
+                return moonsById;
+            }
+
+            var results = JsonConvert.DeserializeObject<JsonResult<MoonDto>>(content);
+            if (results?.Bodies == null)
+            {
+                return moonsById;
+            }
+
+            foreach (var moon in results.Bodies)
+            {
+                if (!string.IsNullOrWhiteSpace(moon.Id) && !moonsById.ContainsKey(moon.Id))
                 {
-                    stringBuilder.Append(c);
+                    moonsById.Add(moon.Id, moon);
                 }
             }
 
-            return stringBuilder
-                .ToString()
-                .Normalize(NormalizationForm.FormC);
+            return moonsById;
+        }
+
+        private string GetRequiredContent(string relativeUri)
+        {
+            HttpResponseMessage response;
+            try
+            {
+                response = _httpClientService.Client.GetAsync(relativeUri).Result;
+            }
+            catch (Exception exception)
+            {
+                Logger.Instance.Error($"{LoggerMessage.GetRequestFailed}{exception.Message}");
+                throw new InvalidOperationException(
+                    $"{LoggerMessage.GetRequestFailed}{exception.InnerException?.Message ?? exception.Message}",
+                    exception);
+            }
+
+            if (response.StatusCode == HttpStatusCode.Unauthorized)
+            {
+                Logger.Instance.Error($"{LoggerMessage.GetRequestFailed}{response.StatusCode}");
+                throw new InvalidOperationException(OutputString.UnauthorizedApi);
+            }
+
+            if (!response.IsSuccessStatusCode)
+            {
+                Logger.Instance.Warn($"{LoggerMessage.GetRequestFailed}{response.StatusCode}");
+                return null;
+            }
+
+            return response.Content.ReadAsStringAsync().Result;
         }
     }
 }
