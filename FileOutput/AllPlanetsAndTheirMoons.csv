@@ -1,0 +1,459 @@
+PlanetId,SemiMajorAxis,MoonId
+uranus,0,ariel
+uranus,0,umbriel
+uranus,0,titania
+uranus,0,oberon
+uranus,0,miranda
+uranus,0,cordelia
+uranus,0,ophelia
+uranus,0,bianca
+uranus,0,cressida
+uranus,0,desdemona
+uranus,0,juliet
+uranus,0,portia
+uranus,0,rosalind
+uranus,0,belinda
+uranus,0,puck
+uranus,0,caliban
+uranus,0,sycorax
+uranus,0,prospero
+uranus,0,setebos
+uranus,0,stephano
+uranus,0,trinculo
+uranus,0,francisco
+uranus,0,margaret
+uranus,0,ferdinand
+uranus,0,perdita
+uranus,0,mab
+uranus,0,cupid
+uranus,0,s2023u1
+uranus,0,s2025u1
+neptune,0,Triton
+neptune,0,Néreïde
+neptune,0,Naïade
+neptune,0,Thalassa
+neptune,0,Despina
+neptune,0,Galatée
+neptune,0,Larissa
+neptune,0,Protée
+neptune,0,Halimède
+neptune,0,Psamathée
+neptune,0,Sao
+neptune,0,Laomédie
+neptune,0,Néso
+neptune,0,Hippocampe
+neptune,0,S/2021 N 1
+neptune,0,S/2002 N 5
+jupiter,0,Io
+jupiter,0,Europe
+jupiter,0,Ganymède
+jupiter,0,Callisto
+jupiter,0,Amalthée
+jupiter,0,Himalia
+jupiter,0,Élara
+jupiter,0,Pasiphaé
+jupiter,0,Sinopé
+jupiter,0,Lysithéa
+jupiter,0,Carmé
+jupiter,0,Ananké
+jupiter,0,Léda
+jupiter,0,Thébé
+jupiter,0,Adrastée
+jupiter,0,Métis
+jupiter,0,Callirrhoé
+jupiter,0,Thémisto
+jupiter,0,Mégaclité
+jupiter,0,Taygété
+jupiter,0,Chaldéné
+jupiter,0,Harpalyké
+jupiter,0,Kalyké
+jupiter,0,Iocasté
+jupiter,0,Erinomé
+jupiter,0,Isonoé
+jupiter,0,Praxidyké
+jupiter,0,Autonoé
+jupiter,0,Thyoné
+jupiter,0,Hermippé
+jupiter,0,Aitné
+jupiter,0,Eurydomé
+jupiter,0,Euanthé
+jupiter,0,Euporie
+jupiter,0,Orthosie
+jupiter,0,Spondé
+jupiter,0,Calé
+jupiter,0,Pasithée
+jupiter,0,Hégémone
+jupiter,0,Mnémé
+jupiter,0,Aoedé
+jupiter,0,Thelxinoé
+jupiter,0,Arché
+jupiter,0,Callichore
+jupiter,0,Hélicé
+jupiter,0,Carpo
+jupiter,0,Eukéladé
+jupiter,0,Cyllène
+jupiter,0,Coré
+jupiter,0,Hersé
+jupiter,0,S/2003 J 2
+jupiter,0,Euphémé
+jupiter,0,S/2003 J 4
+jupiter,0,Eiréné
+jupiter,0,S/2003 J 9
+jupiter,0,S/2003 J 10
+jupiter,0,S/2003 J 12
+jupiter,0,Philophrosyne
+jupiter,0,S/2003 J 16
+jupiter,0,S/2003 J 18
+jupiter,0,S/2003 J 19
+jupiter,0,S/2003 J 23
+jupiter,0,Dia
+jupiter,0,S/2010 J 1
+jupiter,0,S/2010 J 2
+jupiter,0,S/2011 J 1
+jupiter,0,S/2011 J 2
+jupiter,0,S/2017 J 1
+jupiter,0,S/2016 J 1
+jupiter,0,Valétudo
+jupiter,0,S/2017 J 2
+jupiter,0,S/2017 J 3
+jupiter,0,Pandia
+jupiter,0,S/2017 J 5
+jupiter,0,S/2017 J 6
+jupiter,0,S/2017 J 7
+jupiter,0,S/2017 J 8
+jupiter,0,S/2017 J 9
+jupiter,0,Ersa
+jupiter,0,S/2003 J 24
+jupiter,0,S/2011 J 3
+jupiter,0,S/2016 J 3
+jupiter,0,S/2016 J 4
+jupiter,0,S/2018 J 2
+jupiter,0,S/2018 J 3
+jupiter,0,S/2018 J 4
+jupiter,0,S/2021 J 1
+jupiter,0,S/2021 J 2
+jupiter,0,S/2021 J 3
+jupiter,0,S/2021 J 4
+jupiter,0,S/2021 J 5
+jupiter,0,S/2021 J 6
+jupiter,0,S/2022 J 1
+jupiter,0,S/2022 J 2
+jupiter,0,S/2022 J 3
+jupiter,0,S/2017 J 11
+jupiter,0,S/2017 J 10
+jupiter,0,S/2011 J 4
+jupiter,0,S/2018 J 5
+jupiter,0,S/2024 J 1
+jupiter,0,S/2011 J 5
+jupiter,0,S/2010 J 3
+jupiter,0,S/2011 J 6
+jupiter,0,S/2017 J 12
+jupiter,0,S/2017 J 13
+jupiter,0,S/2017 J 14
+jupiter,0,S/2010 J 4
+jupiter,0,S/2017 J 15
+jupiter,0,S/2017 J 16
+jupiter,0,S/2017 J 17
+jupiter,0,S/2017 J 18
+jupiter,0,S/2010 J 5
+jupiter,0,S/2010 J 6
+jupiter,0,S/2021 J 7
+jupiter,0,S/2021 J 8
+mars,0,Phobos
+mars,0,Deïmos
+mercure,0,
+saturne,0,mimas
+saturne,0,encelade
+saturne,0,tethys
+saturne,0,dione
+saturne,0,rhea
+saturne,0,titan
+saturne,0,hyperion
+saturne,0,japet
+saturne,0,phoebe
+saturne,0,janus
+saturne,0,epimethee
+saturne,0,helene
+saturne,0,telesto
+saturne,0,calypso
+saturne,0,atlas
+saturne,0,promethee
+saturne,0,pandore
+saturne,0,pan
+saturne,0,ymir
+saturne,0,paaliaq
+saturne,0,tarvos
+saturne,0,ijiraq
+saturne,0,suttungr
+saturne,0,kiviuq
+saturne,0,mundilfari
+saturne,0,albiorix
+saturne,0,skathi
+saturne,0,erriapo
+saturne,0,siarnaq
+saturne,0,thrymr
+saturne,0,narvi
+saturne,0,methone
+saturne,0,pallene
+saturne,0,pollux
+saturne,0,daphnis
+saturne,0,aegir
+saturne,0,bebhionn
+saturne,0,bergelmir
+saturne,0,bestla
+saturne,0,farbauti
+saturne,0,fenrir
+saturne,0,fornjot
+saturne,0,hati
+saturne,0,hyrrokkin
+saturne,0,kari
+saturne,0,loge
+saturne,0,skoll
+saturne,0,surtur
+saturne,0,anthe
+saturne,0,jarnsaxa
+saturne,0,greip
+saturne,0,tarqeq
+saturne,0,egeon
+saturne,0,s2004s7
+saturne,0,s2004s12
+saturne,0,s2004s13
+saturne,0,s2004s17
+saturne,0,s2006s1
+saturne,0,s2006s3
+saturne,0,s2007s2
+saturne,0,s2007s3
+saturne,0,s2009s1
+saturne,0,angrboda
+saturne,0,s2004s21
+saturne,0,gridr
+saturne,0,skrymir
+saturne,0,s2004s24
+saturne,0,gerd
+saturne,0,s2004s26
+saturne,0,eggther
+saturne,0,s2004s28
+saturne,0,s2004s29
+saturne,0,beli
+saturne,0,s2004s31
+saturne,0,gunnlod
+saturne,0,thiazzi
+saturne,0,s2004s34
+saturne,0,alvaldi
+saturne,0,s2004s36
+saturne,0,s2004s37
+saturne,0,geirrod
+saturne,0,s2004s39
+saturne,0,s2004s41
+saturne,0,s2004s40
+saturne,0,s2004s42
+saturne,0,s2004s43
+saturne,0,s2004s44
+saturne,0,s2004s45
+saturne,0,s2004s46
+saturne,0,s2004s47
+saturne,0,s2004s48
+saturne,0,s2004s49
+saturne,0,s2004s50
+saturne,0,s2004s51
+saturne,0,s2004s52
+saturne,0,s2004s53
+saturne,0,s2005s4
+saturne,0,s2005s5
+saturne,0,s2006s10
+saturne,0,s2006s11
+saturne,0,s2006s12
+saturne,0,s2006s13
+saturne,0,s2006s14
+saturne,0,s2006s15
+saturne,0,s2006s16
+saturne,0,s2006s17
+saturne,0,s2006s18
+saturne,0,s2006s19
+saturne,0,s2006s20
+saturne,0,s2007s5
+saturne,0,s2007s6
+saturne,0,s2007s7
+saturne,0,s2007s8
+saturne,0,s2007s9
+saturne,0,s2019s1
+saturne,0,s2019s10
+saturne,0,s2019s11
+saturne,0,s2019s12
+saturne,0,s2019s13
+saturne,0,s2019s14
+saturne,0,s2019s15
+saturne,0,s2019s16
+saturne,0,s2019s17
+saturne,0,s2019s18
+saturne,0,s2019s19
+saturne,0,s2019s2
+saturne,0,s2019s20
+saturne,0,s2019s21
+saturne,0,s2019s3
+saturne,0,s2019s4
+saturne,0,s2019s5
+saturne,0,s2019s6
+saturne,0,s2019s7
+saturne,0,s2019s8
+saturne,0,s2019s9
+saturne,0,s2020s1
+saturne,0,s2020s10
+saturne,0,s2020s2
+saturne,0,s2020s3
+saturne,0,s2020s4
+saturne,0,s2020s5
+saturne,0,s2020s6
+saturne,0,s2020s7
+saturne,0,s2020s8
+saturne,0,s2020s9
+saturne,0,s2006s9
+saturne,0,s2019s22
+saturne,0,s2019s23
+saturne,0,s2019s26
+saturne,0,s2019s32
+saturne,0,s2019s35
+saturne,0,s2019s37
+saturne,0,s2019s41
+saturne,0,s2019s44
+saturne,0,s2020s11
+saturne,0,s2020s12
+saturne,0,s2020s13
+saturne,0,s2020s16
+saturne,0,s2020s17
+saturne,0,s2020s19
+saturne,0,s2020s20
+saturne,0,s2020s22
+saturne,0,s2020s23
+saturne,0,s2020s24
+saturne,0,s2020s30
+saturne,0,s2020s31
+saturne,0,s2020s33
+saturne,0,s2020s34
+saturne,0,s2020s38
+saturne,0,s2020s39
+saturne,0,s2020s41
+saturne,0,s2020s42
+saturne,0,s2020s43
+saturne,0,s2020s44
+saturne,0,s2023s1
+saturne,0,s2023s2
+saturne,0,s2023s3
+saturne,0,s2023s5
+saturne,0,s2023s6
+saturne,0,s2023s7
+saturne,0,s2023s8
+saturne,0,s2023s9
+saturne,0,s2023s10
+saturne,0,s2023s13
+saturne,0,s2023s16
+saturne,0,s2023s17
+saturne,0,s2023s18
+saturne,0,s2023s19
+saturne,0,s2023s20
+saturne,0,s2023s21
+saturne,0,s2023s22
+saturne,0,s2023s23
+saturne,0,s2023s24
+saturne,0,s2023s25
+saturne,0,s2023s27
+saturne,0,s2023s29
+saturne,0,s2023s30
+saturne,0,s2023s32
+saturne,0,s2023s33
+saturne,0,s2023s34
+saturne,0,s2023s42
+saturne,0,s2023s43
+saturne,0,s2023s45
+saturne,0,s2023s46
+saturne,0,s2023s47
+saturne,0,s2023s49
+saturne,0,s2023s50
+saturne,0,s2004s54
+saturne,0,s2004s55
+saturne,0,s2004s56
+saturne,0,s2004s57
+saturne,0,s2004s58
+saturne,0,s2004s59
+saturne,0,s2004s60
+saturne,0,s2004s61
+saturne,0,s2005s6
+saturne,0,s2005s7
+saturne,0,s2006s21
+saturne,0,s2006s22
+saturne,0,s2006s23
+saturne,0,s2006s24
+saturne,0,s2006s25
+saturne,0,s2006s26
+saturne,0,s2006s27
+saturne,0,s2006s28
+saturne,0,s2006s29
+saturne,0,s2007s10
+saturne,0,s2007s11
+saturne,0,s2019s24
+saturne,0,s2019s25
+saturne,0,s2019s27
+saturne,0,s2019s29
+saturne,0,s2019s31
+saturne,0,s2019s33
+saturne,0,s2019s34
+saturne,0,s2019s40
+saturne,0,s2019s42
+saturne,0,s2019s43
+saturne,0,s2020s26
+saturne,0,s2020s27
+saturne,0,s2019s28
+saturne,0,s2019s30
+saturne,0,s2019s36
+saturne,0,s2019s38
+saturne,0,s2019s39
+saturne,0,s2020s14
+saturne,0,s2020s15
+saturne,0,s2020s18
+saturne,0,s2020s21
+saturne,0,s2020s25
+saturne,0,s2020s28
+saturne,0,s2020s29
+saturne,0,s2020s32
+saturne,0,s2020s35
+saturne,0,s2020s36
+saturne,0,s2020s37
+saturne,0,s2020s40
+saturne,0,s2023s4
+saturne,0,s2023s11
+saturne,0,s2023s12
+saturne,0,s2023s14
+saturne,0,s2023s15
+saturne,0,s2023s26
+saturne,0,s2023s28
+saturne,0,s2023s31
+saturne,0,s2023s35
+saturne,0,s2023s36
+saturne,0,s2023s37
+saturne,0,s2023s38
+saturne,0,s2023s39
+saturne,0,s2023s40
+saturne,0,s2023s41
+saturne,0,s2023s44
+saturne,0,s2023s48
+saturne,0,s2020s45
+saturne,0,s2020s46
+saturne,0,s2020s47
+saturne,0,s2020s48
+saturne,0,s2020s51
+saturne,0,s2020s52
+saturne,0,s2020s53
+saturne,0,s2020s54
+saturne,0,s2020s55
+saturne,0,s2020s56
+saturne,0,s2020s57
+saturne,0,s2023s58
+saturne,0,s2023s59
+saturne,0,s2023s60
+saturne,0,s2023s61
+saturne,0,s2023s62
+saturne,0,s2020s49
+saturne,0,s2023s63
+saturne,0,s2009s2
+terre,0,lune
+venus,0,

@@ -1,0 +1,7 @@
+PlanetId,MoonCount,PlanetTemperatureKelvin,AverageMoonTemperatureKelvin
+uranus,29,76.00,
+neptune,16,55.00,
+jupiter,115,165.00,
+mars,2,210.00,
+saturne,293,134.00,
+terre,1,288.00,
