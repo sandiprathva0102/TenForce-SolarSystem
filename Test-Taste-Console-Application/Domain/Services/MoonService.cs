@@ -30,7 +30,6 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return _cachedMoons;
             }
 
-            Console.WriteLine(OutputString.LoadingMoons);
             var allMoons = new Collection<Moon>();
 
             var response = _httpClientService.Client

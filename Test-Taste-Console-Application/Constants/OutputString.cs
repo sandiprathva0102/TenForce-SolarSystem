@@ -11,6 +11,9 @@
         public const string MoonMassExponent = "Moon's Mass Exponent";
         public const string MoonMassValue = "Moon's Mass Value";
         public const string PlanetMoonAverageTemperature = "Avg. Moon Temp. (K)";
+        public const string PlanetAverageTemperature = "Planet Temp. (K)";
+        public const string MoonTemperatureApiNote =
+            "Note: the Solar System API currently returns avgTemp=0 for every moon, so moon averages show '-' until the dataset includes real moon temperatures.";
         public const string NoMoonTemperature = "-";
         public const string NoMoonsFound = "No moons found.";
         public const string NoPlanetsFound = "No planets found.";

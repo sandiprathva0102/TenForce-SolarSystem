@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -28,7 +27,6 @@ namespace Test_Taste_Console_Application.Domain.Services
             EnsureOutputFolder();
 
             var path = Path.Combine(PathName.PathToOutputFolder, PathName.AllPlanetsAndTheirMoonsFile);
-            Console.WriteLine(OutputString.WritingData);
 
             var builder = new StringBuilder();
             builder.AppendLine("PlanetId,SemiMajorAxis,MoonId");
@@ -48,7 +46,6 @@ namespace Test_Taste_Console_Application.Domain.Services
             }
 
             File.WriteAllText(path, builder.ToString());
-            Console.WriteLine($"{OutputString.FileCreated}{path}");
         }
 
         public void WriteAllMoonsAndTheirMass()
@@ -57,7 +54,6 @@ namespace Test_Taste_Console_Application.Domain.Services
             EnsureOutputFolder();
 
             var path = Path.Combine(PathName.PathToOutputFolder, PathName.AllMoonsAndTheirMassFile);
-            Console.WriteLine(OutputString.WritingData);
 
             var builder = new StringBuilder();
             builder.AppendLine("MoonId,MassValue,MassExponent");
@@ -68,7 +64,6 @@ namespace Test_Taste_Console_Application.Domain.Services
             }
 
             File.WriteAllText(path, builder.ToString());
-            Console.WriteLine($"{OutputString.FileCreated}{path}");
         }
 
         public void WriteAllPlanetsAndTheirAverageMoonTemperature()
@@ -80,20 +75,21 @@ namespace Test_Taste_Console_Application.Domain.Services
 
             var path = Path.Combine(PathName.PathToOutputFolder,
                 PathName.AllPlanetsAndTheirAverageMoonTemperatureFile);
-            Console.WriteLine(OutputString.WritingData);
 
             var builder = new StringBuilder();
-            builder.AppendLine("PlanetId,MoonCount,AverageMoonTemperatureKelvin");
+            builder.AppendLine("PlanetId,MoonCount,PlanetTemperatureKelvin,AverageMoonTemperatureKelvin");
             foreach (var planet in planets)
             {
-                var temperature = planet.AverageMoonTemperature.HasValue
+                var planetTemperature = planet.AverageTemperature.HasValue
+                    ? planet.AverageTemperature.Value.ToString("F2", CultureInfo.InvariantCulture)
+                    : string.Empty;
+                var moonTemperature = planet.AverageMoonTemperature.HasValue
                     ? planet.AverageMoonTemperature.Value.ToString("F2", CultureInfo.InvariantCulture)
                     : string.Empty;
-                builder.AppendLine($"{Escape(planet.Id)},{planet.Moons.Count},{temperature}");
+                builder.AppendLine($"{Escape(planet.Id)},{planet.Moons.Count},{planetTemperature},{moonTemperature}");
             }
 
             File.WriteAllText(path, builder.ToString());
-            Console.WriteLine($"{OutputString.FileCreated}{path}");
         }
 
         private static void EnsureOutputFolder()
@@ -101,7 +97,6 @@ namespace Test_Taste_Console_Application.Domain.Services
             if (!Directory.Exists(PathName.PathToOutputFolder))
             {
                 Directory.CreateDirectory(PathName.PathToOutputFolder);
-                Console.WriteLine($"{OutputString.FolderCreated}{PathName.PathToOutputFolder}");
             }
         }
 

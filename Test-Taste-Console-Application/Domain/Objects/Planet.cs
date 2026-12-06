@@ -12,10 +12,16 @@ namespace Test_Taste_Console_Application.Domain.Objects
         public ICollection<Moon> Moons { get; set; }
 
         /// <summary>
-        /// Average temperature of this planet's moons, in Kelvin.
-        /// The API does not expose this figure; it is derived in the domain because a planet
-        /// owns its moons and the average is a property of that relationship.
-        /// Moons without a usable temperature are ignored so unknown values do not become 0 K.
+        /// Planet average temperature in Kelvin, taken from the API avgTemp field.
+        /// Zero is treated as missing because the API uses 0 when it has no measurement.
+        /// </summary>
+        public float? AverageTemperature { get; set; }
+
+        /// <summary>
+        /// Average of this planet's moons' temperatures, in Kelvin.
+        /// The API does not expose a pre-computed figure, so the domain derives it.
+        /// Moons with missing or zero avgTemp are skipped (the public dataset currently
+        /// publishes 0 K for every moon).
         /// </summary>
         public float? AverageMoonTemperature
         {
@@ -44,6 +50,9 @@ namespace Test_Taste_Console_Application.Domain.Objects
         {
             Id = planetDto.Id;
             SemiMajorAxis = planetDto.SemiMajorAxis;
+            AverageTemperature = planetDto.AvgTemp.HasValue && planetDto.AvgTemp.Value > 0
+                ? planetDto.AvgTemp
+                : null;
             Moons = new Collection<Moon>();
             if (planetDto.Moons != null)
             {

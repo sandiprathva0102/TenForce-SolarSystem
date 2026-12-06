@@ -31,7 +31,6 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return _cachedPlanets;
             }
 
-            Console.WriteLine(OutputString.LoadingPlanets);
             var allPlanetsWithTheirMoons = new Collection<Planet>();
 
             var response = GetRequiredContent(UriPath.GetAllPlanetsWithMoonsQueryParameters);

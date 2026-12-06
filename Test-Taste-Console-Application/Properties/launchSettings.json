@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Test-Taste-Console-Application": {
+      "commandName": "Project",
+      "workingDirectory": ".",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

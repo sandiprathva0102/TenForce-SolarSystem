@@ -6,7 +6,7 @@
         private const string BodiesUri = "/rest/bodies";
 
         public const string GetAllPlanetsWithMoonsQueryParameters =
-            BodiesUri + "?data=id,semiMajorAxis,moons,moon,rel&filter[]=isPlanet,neq,false";
+            BodiesUri + "?data=id,semiMajorAxis,avgTemp,moons,moon,rel&filter[]=isPlanet,neq,false";
 
         // avgTemp is requested here so moon temperature is available without a second round of per-moon calls.
         public const string GetAllMoonsWithMassAndTemperatureQueryParameters = BodiesUri +

@@ -5,6 +5,7 @@
         <TargetFramework>net8.0</TargetFramework>
         <RootNamespace>Test_Taste_Console_Application</RootNamespace>
         <UserSecretsId>test-taste-console-application</UserSecretsId>
+        <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
     </PropertyGroup>
 
     <ItemGroup>

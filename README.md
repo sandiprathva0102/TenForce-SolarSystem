@@ -2,7 +2,7 @@
 
 Console application that reads Solar System OpenData (`https://api.le-systeme-solaire.net`) and writes:
 
-1. Planets that have at least one moon, with the **average temperature of those moons** (Kelvin)
+1. Planets that have at least one moon, with the **planet temperature** and the **average temperature of those moons** (Kelvin). The public API currently returns `avgTemp=0` for every moon, so the moon average is shown as `-` until real moon temperatures exist.
 2. All moons and their mass
 3. All planets and the moons that belong to them
 
@@ -27,6 +27,10 @@ Windows (PowerShell):
 $env:SOLAR_SYSTEM_API_KEY = "your-guid-key"
 dotnet run --project Test-Taste-Console-Application
 ```
+
+### Visual Studio (F5)
+
+Open the solution `Test-Taste-Console-Application.sln` (repo root) in **Visual Studio 2022**. Set the console project as the startup project and press F5. The API key is read from .NET user secrets (not from source). After a run, the console stays open while the debugger is attached.
 
 ### User secrets
 

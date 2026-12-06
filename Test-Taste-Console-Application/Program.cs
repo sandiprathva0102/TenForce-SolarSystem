@@ -25,8 +25,17 @@ namespace Test_Taste_Console_Application
 
         private static IConfiguration BuildConfiguration()
         {
+            // VS F5 often uses the project folder; dotnet run from the repo root uses the repo folder.
+            // Prefer the output directory (where appsettings.json is copied), then the current directory.
+            var basePath = AppContext.BaseDirectory;
+            if (!File.Exists(Path.Combine(basePath, ConfigurationFileName.AppSettings)) &&
+                File.Exists(Path.Combine(Directory.GetCurrentDirectory(), ConfigurationFileName.AppSettings)))
+            {
+                basePath = Directory.GetCurrentDirectory();
+            }
+
             return new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
+                .SetBasePath(basePath)
                 .AddJsonFile(ConfigurationFileName.AppSettings, optional: true, reloadOnChange: false)
                 .AddUserSecrets<Program>(optional: true)
                 .AddEnvironmentVariables()
@@ -46,8 +55,6 @@ namespace Test_Taste_Console_Application
                     outputService.WriteAllMoonsAndTheirMass();
                     outputService.WriteAllPlanetsAndTheirMoons();
                 }
-
-                Console.WriteLine(OutputString.Done);
             }
             catch (Exception exception)
             {
@@ -65,8 +72,14 @@ namespace Test_Taste_Console_Application
 
         private static void ConfigureServices(IServiceCollection serviceCollection, IConfiguration configuration)
         {
+            var loggerConfig = Path.Combine(AppContext.BaseDirectory, ConfigurationFileName.Logger);
+            if (!File.Exists(loggerConfig))
+            {
+                loggerConfig = ConfigurationFileName.Logger;
+            }
+
             XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetEntryAssembly()),
-                new FileInfo(ConfigurationFileName.Logger));
+                new FileInfo(loggerConfig));
 
             serviceCollection.AddSingleton(configuration);
             serviceCollection.AddHttpClient<HttpClientService>();

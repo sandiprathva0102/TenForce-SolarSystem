@@ -30,8 +30,6 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return;
             }
 
-            Console.WriteLine(OutputString.WritingData);
-
             var columnSizesForPlanets = new[] { 20, 20, 30, 20 };
             var columnLabelsForPlanets = new[]
             {
@@ -86,8 +84,6 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return;
             }
 
-            Console.WriteLine(OutputString.WritingData);
-
             var columnSizesForMoons = new[] { 20, 20, 30, 20 };
             var columnLabelsForMoons = new[]
             {
@@ -124,19 +120,23 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return;
             }
 
-            Console.WriteLine(OutputString.WritingData);
-
-            var columnSizes = new[] { 20, 30 };
+            var columnSizes = new[] { 20, 20, 24, 24 };
             var columnLabels = new[]
             {
-                OutputString.PlanetId, OutputString.PlanetMoonAverageTemperature
+                OutputString.PlanetId,
+                OutputString.TotalMoons,
+                OutputString.PlanetAverageTemperature,
+                OutputString.PlanetMoonAverageTemperature
             };
 
             ConsoleWriter.CreateHeader(columnLabels, columnSizes);
 
             foreach (Planet planet in planets)
             {
-                var averageTemperature = planet.AverageMoonTemperature.HasValue
+                var planetTemperature = planet.AverageTemperature.HasValue
+                    ? planet.AverageTemperature.Value.ToString("F2", CultureInfo.CurrentCulture)
+                    : OutputString.NoMoonTemperature;
+                var moonTemperature = planet.AverageMoonTemperature.HasValue
                     ? planet.AverageMoonTemperature.Value.ToString("F2", CultureInfo.CurrentCulture)
                     : OutputString.NoMoonTemperature;
 
@@ -144,7 +144,9 @@ namespace Test_Taste_Console_Application.Domain.Services
                     new[]
                     {
                         CultureInfoUtility.TextInfo.ToTitleCase(planet.Id),
-                        averageTemperature
+                        planet.Moons.Count.ToString(),
+                        planetTemperature,
+                        moonTemperature
                     },
                     columnSizes);
             }
