@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using log4net;
 using log4net.Config;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Test_Taste_Console_Application.Constants;
 using Test_Taste_Console_Application.Domain.Services;
@@ -15,47 +17,63 @@ namespace Test_Taste_Console_Application
     {
         static void Main(string[] args)
         {
+            var configuration = BuildConfiguration();
             var serviceCollection = new ServiceCollection();
-            //The ConfigureServices function configures the services.
-            ConfigureServices(serviceCollection);
-            
-            //The RunServiceOperations function executes the code that can create the outputs.
+            ConfigureServices(serviceCollection, configuration);
             RunServiceOperations(serviceCollection);
+        }
+
+        private static IConfiguration BuildConfiguration()
+        {
+            return new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile(ConfigurationFileName.AppSettings, optional: true, reloadOnChange: false)
+                .AddUserSecrets<Program>(optional: true)
+                .AddEnvironmentVariables()
+                .Build();
         }
 
         private static void RunServiceOperations(IServiceCollection serviceCollection)
         {
             var serviceProvider = serviceCollection.BuildServiceProvider();
 
-            //The service provider gets the services.
-            var screenOutputService = serviceProvider.GetService<IOutputService>();
-
             try
             {
-                screenOutputService.OutputAllPlanetsAndTheirAverageMoonGravityToConsole();
-                screenOutputService.OutputAllMoonsAndTheirMassToConsole();
-                screenOutputService.OutputAllPlanetsAndTheirMoonsToConsole();
+                var outputServices = serviceProvider.GetServices<IOutputService>();
+                foreach (var outputService in outputServices)
+                {
+                    outputService.WriteAllPlanetsAndTheirAverageMoonTemperature();
+                    outputService.WriteAllMoonsAndTheirMass();
+                    outputService.WriteAllPlanetsAndTheirMoons();
+                }
+
+                Console.WriteLine(OutputString.Done);
             }
             catch (Exception exception)
             {
-                //The users and developers can see the thrown exceptions.
-                Logger.Instance.Error($"{LoggerMessage.ScreenOutputOperationFailed}{exception.Message}");
-                Console.WriteLine($"{ExceptionMessage.ScreenOutputOperationFailed}{exception.Message}");
-                System.Diagnostics.Debug.WriteLine($""{ExceptionMessage.ScreenOutputOperationFailed}{exception.Message}"");
+                var message = exception.InnerException?.Message ?? exception.Message;
+                Logger.Instance.Error($"{LoggerMessage.ScreenOutputOperationFailed}{message}");
+                Console.WriteLine($"{ExceptionMessage.ScreenOutputOperationFailed}{message}");
+                Debug.WriteLine($"{ExceptionMessage.ScreenOutputOperationFailed}{message}");
             }
 
-            serviceProvider.Dispose();
+            if (serviceProvider is IDisposable disposable)
+            {
+                disposable.Dispose();
+            }
         }
 
-        private static void ConfigureServices(IServiceCollection serviceCollection)
+        private static void ConfigureServices(IServiceCollection serviceCollection, IConfiguration configuration)
         {
-            //The function configures all the services.
             XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetEntryAssembly()),
                 new FileInfo(ConfigurationFileName.Logger));
+
+            serviceCollection.AddSingleton(configuration);
             serviceCollection.AddHttpClient<HttpClientService>();
             serviceCollection.AddSingleton<IPlanetService, PlanetService>();
-            serviceCollection.AddSingleton<IOutputService, ScreenOutputService>();
             serviceCollection.AddSingleton<IMoonService, MoonService>();
+            serviceCollection.AddSingleton<IOutputService, ScreenOutputService>();
+            serviceCollection.AddSingleton<IOutputService, FileOutputService>();
         }
     }
 }

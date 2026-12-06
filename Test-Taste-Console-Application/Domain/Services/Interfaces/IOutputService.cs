@@ -1,12 +1,13 @@
 ﻿namespace Test_Taste_Console_Application.Domain.Services.Interfaces
 {
-    ///<summary>
-    /// An output service that can show data from the Solar System OpenData API<see href="https://api.le-systeme-solaire.net/"/> to a user via the console. 
-    ///</summary>
+    /// <summary>
+    /// Writes Solar System OpenData results to a destination (console or file).
+    /// Destination-specific classes implement this contract so Program does not care where the data goes.
+    /// </summary>
     public interface IOutputService
     {
-        void OutputAllPlanetsAndTheirMoonsToConsole();
-        void OutputAllMoonsAndTheirMassToConsole();
-        void OutputAllPlanetsAndTheirAverageMoonGravityToConsole();
+        void WriteAllPlanetsAndTheirMoons();
+        void WriteAllMoonsAndTheirMass();
+        void WriteAllPlanetsAndTheirAverageMoonTemperature();
     }
 }
